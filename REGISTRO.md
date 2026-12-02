@@ -1,21 +1,18 @@
 # Registro do trabalho — Pipeline CI/CD
 
-> Complete os campos de commit e links com os dados reais exibidos no GitHub. Não invente hashes nem links de execução.
-
 ## Identificação
-- **Repositório:** https://github.com/SEU_USUARIO/pipeline-cicd-python
-- **Página publicada:** https://SEU_USUARIO.github.io/pipeline-cicd-python/
-- **Integrantes:** preencher com nomes completos e usuários GitHub.
+- **Repositório:** https://github.com/Pitas05/pipeline-cicd-python
+- **Página publicada:** https://pitas05.github.io/pipeline-cicd-python/
+- **Integrante:** Eduardo Pitas de Souza — Pitas05
 
 ## Etapa 1 — Repositório criado
-- **Commit:** `PREENCHER`
+- **Commit:** `e118ef9`
 - **O que foi feito:** Repositório público `pipeline-cicd-python` criado no GitHub, com README e estrutura inicial do projeto.
 
 ## Etapa 2 — Código Python
-- **Commit(s):** `PREENCHER`
-- **Arquivo(s) criado(s):** `app.py`
+- **Commit:** `e118ef9`
+- **Arquivo criado:** `app.py`
 - **O que o programa faz:** O programa disponibiliza quatro operações matemáticas: soma, subtração, multiplicação e divisão. Cada função recebe dois números. A divisão verifica se o divisor é zero e, nesse caso, informa o erro por meio de `ValueError`.
-- **Funções principais:**
 
 | Função | Recebe | Devolve |
 | --- | --- | --- |
@@ -25,9 +22,8 @@
 | `dividir(a, b)` | Dois números | O quociente ou `ValueError` se b for zero |
 
 ## Etapa 3 — Testes automatizados
-- **Commit:** `PREENCHER`
+- **Commit:** `e118ef9`
 - **Arquivo:** `tests/test_app.py`
-- **Testes criados:**
 
 | Teste | O que verifica | Valor esperado |
 | --- | --- | --- |
@@ -39,40 +35,43 @@
 | `test_dividir_por_zero` | Tratamento de divisor zero | `ValueError` |
 
 ## Etapa 4 — Workflow de integração contínua (CI)
-- **Commit:** `PREENCHER`
-- **Link da execução:** `PREENCHER COM O LINK DE ACTIONS`
+- **Commit:** `e118ef9`
+- **Link da execução:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46787311556
 - **Evento:** `push` na branch `main` ou `pull_request` direcionado à `main`.
-- **Trecho do log:** Depois de executar no GitHub, copie as linhas reais que mostram `Ran 6 tests` e `OK`.
-- **Papel de `on`, `jobs` e `steps`:** `on` define os eventos que iniciam o workflow. `jobs` organiza os trabalhos executados. `steps` são as ações/comandos executados em sequência dentro de cada job.
+- **Trecho do log:** Conferir na execução as linhas reais que mostram `Ran 6 tests` e `OK`.
+- **Papel de `on`, `jobs` e `steps`:** `on` define os eventos que iniciam o workflow. `jobs` organiza os trabalhos executados. `steps` são as ações e comandos executados em sequência dentro de cada job.
 
 ## Etapa 5 — Falha controlada e correção
-- **Commit com erro proposital:** `PREENCHER` — alterar temporariamente uma operação em `app.py` para produzir resultado incorreto.
-- **Link da execução com falha:** `PREENCHER`
-- **Trecho do log:** Copiar o `FAIL` e o `AssertionError` reais da execução.
-- **Valor obtido:** preencher com o valor mostrado no log. **Valor esperado:** valor indicado pelo teste.
+- **Commit com erro proposital:** `1e8820a`
+- **Alteração realizada:** A função `somar` foi modificada temporariamente para subtrair os valores em vez de somá-los.
+- **Link da execução com falha:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46789694586
+- **Trecho do log:** Conferir na execução o `FAIL` e o `AssertionError` apresentados pelo teste.
+- **Valor obtido e valor esperado:** Conferir os valores exatos no log da execução.
 - **Por que falhou:** A implementação foi alterada propositalmente e deixou de devolver o resultado esperado, então a asserção do teste não passou.
-- **Commit de correção:** `PREENCHER`
-- **Link da execução após correção:** `PREENCHER`
+- **Commit de correção:** `9a8f1fa`
+- **Link da execução após correção:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46791056760
 
 ## Etapa 6 — Publicação no GitHub Pages
-- **Commit que adicionou a publicação:** `PREENCHER`
-- **Link da execução:** `PREENCHER`
-- **Endereço da página:** `PREENCHER`
-- **Commit exibido na página:** `PREENCHER` — corresponde ao commit usado na publicação, pois o workflow insere os sete primeiros caracteres de `GITHUB_SHA` no HTML.
+- **Commit que adicionou a publicação:** `e118ef9`
+- **Link da execução:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46787311556
+- **Endereço da página:** https://pitas05.github.io/pipeline-cicd-python/
+- **Commit exibido na página:** Conferir o identificador exibido na página publicada.
 - **Caminho do commit até a página:** O push inicia o workflow. O job `testes` configura Python e executa os testes. Se todos passarem, o job `publicar` prepara o HTML, envia o artefato e o GitHub Pages disponibiliza a página.
 
 ## Etapa 7 — Bloqueio da publicação
-- **Commit com teste falhando:** `PREENCHER`
-- **Link da execução:** `PREENCHER`
-- **Estado do job de testes:** `failure`. **Estado do job de publicação:** `skipped` (quando o job de testes falha).
-- **Commit exibido na página antes da correção:** conferir a página publicada anteriormente; a publicação não deve avançar com o teste falhando.
+- **Commit com teste falhando:** `1e8820a`
+- **Link da execução:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46789694586
+- **Estado do job de testes:** `failure`.
+- **Estado do job de publicação:** `skipped` (confirmar na execução).
+- **Commit exibido na página antes da correção:** Conferir na página publicada antes da correção.
 - **Linha que impediu a publicação:** `needs: testes` no job `publicar`. Ela exige que o job `testes` termine com sucesso antes de iniciar a publicação.
-- **Commit de correção:** `PREENCHER` — **link da execução:** `PREENCHER`
-- **Commit exibido na página depois da correção:** `PREENCHER`
+- **Commit de correção:** `9a8f1fa`
+- **Link da execução após correção:** https://github.com/Pitas05/pipeline-cicd-python/actions/runs/46791056760
+- **Commit exibido na página depois da correção:** Conferir na página publicada após a correção.
 
 ## Etapa 8 — Documentação final
-- **Commit final do README e deste registro:** `PREENCHER`
+- **Commit final do README e deste registro:** Pendente — preencher depois de salvar e enviar a versão final do registro ao GitHub.
 
-## Dificuldades encontradas (opcional)
-- **Problema:** preencher com uma dificuldade que realmente ocorreu.
-- **Como resolvemos:** descrever a solução realmente aplicada.
+## Dificuldades encontradas
+- **Problema:** A primeira configuração da publicação no GitHub Pages apresentou falha porque era necessário habilitar a opção de publicação por GitHub Actions.
+- **Como resolvemos:** Acessamos as configurações do repositório, selecionamos GitHub Actions como fonte de publicação e executamos novamente o workflow.
