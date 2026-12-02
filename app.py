@@ -2,7 +2,7 @@
 
 def somar(a, b):
     """Recebe dois números e devolve a soma."""
-    return a + b
+    return a - b
 
 def subtrair(a, b):
     """Recebe dois números e devolve a diferença."""
